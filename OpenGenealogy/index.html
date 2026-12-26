@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Private, local-first genealogy workspace. Build, research and visualize your family tree.">
+<title>OpenGenealogy — Family tree workspace</title>
+<link rel="stylesheet" href="src/style.css">
+<script defer src="src/core.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="#" class="brand" id="home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 25V16M7 16h18M7 16v-6m18 6v-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="21" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="12" y="23" width="8" height="7" rx="2" fill="currentColor"/></svg></span><span>Open<span>Genealogy</span></span></a>
+  <div class="project"><span class="separator"></span><button id="titleBtn" class="projectName" title="Rename tree"></button><span id="saveStatus" class="saveStatus"><span class="statusDot"></span> Saved locally</span></div>
+  <div class="topActions"><button id="newTree" class="ghost">+ New tree</button><button id="importBtn" class="ghost">Import</button><button id="exportBtn" class="primary">Export <span aria-hidden="true">↓</span></button><button id="helpBtn" class="iconBtn" aria-label="Help" title="Help">?</button></div>
+</header>
+<main class="workspace">
+  <aside class="leftPanel" id="leftPanel">
+    <div class="asideHeading"><h2>People</h2><button class="addIcon" id="addPerson" aria-label="Add person" title="Add person">+</button></div>
+    <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search people…" aria-label="Search people"></div>
+    <div class="listMeta"><span id="listCount"></span><select id="sortPeople" aria-label="Sort people"><option value="name">Name</option><option value="birth">Birth year</option></select></div>
+    <div id="peopleList" class="peopleList"></div>
+    <div class="leftFooter"><span class="statusDot"></span><span>Local workspace<br><small>No account or server required</small></span></div>
+  </aside>
+  <section class="canvasSection">
+    <div class="canvasHeading"><div><div class="eyebrow">FAMILY TREE</div><h1 id="treeHeading">Family tree</h1><p id="treeSubtitle"></p></div><div class="headingActions"><button id="openPeople" class="secondary mobileButton">People</button><button id="openDetails" class="secondary mobileButton">Details</button><button id="setRoot" class="secondary">Focus selected</button></div></div>
+    <div class="toolbar" aria-label="Tree controls">
+      <div class="segment" id="views"><button data-view="tree" class="active">Tree</button><button data-view="circle">Circle</button><button data-view="unique">Unique</button></div>
+      <span class="toolSeparator"></span>
+      <div class="segment" id="directions"><button data-mode="ancestors" class="active">Ancestors</button><button data-mode="descendants">Descendants</button></div>
+      <label class="depthLabel">Generations <select id="depth" aria-label="Generations"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="99">All</option></select></label>
+    </div>
+    <div class="canvas" id="canvas" tabindex="0" aria-label="Interactive family tree. Drag to pan, scroll to zoom.">
+      <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
+      <div id="emptyCanvas" class="emptyCanvas" hidden><div class="emptySymbol">＋</div><h2>Start your family tree</h2><p>Add your first person, or import a family tree you already have.</p><button class="primary" id="emptyAdd">Add first person</button><button class="secondary" id="emptyImport">Import file</button></div>
+      <div class="canvasNote" id="canvasNote"></div>
+      <div class="zoomControls"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button id="zoomIn" aria-label="Zoom in">+</button><button class="fitBtn" id="fitBtn" title="Fit tree to screen">Fit</button></div>
+      <div class="legend"><span><i class="documented"></i> Documented</span><span><i class="family"></i> Family account</span><span><i class="hypothesis"></i> Hypothesis</span><span><i class="unknown"></i> Unknown</span></div>
+    </div>
+    <footer class="canvasFooter"><span id="treeStats"></span><span id="demoLabel"></span><span class="footerHint">Drag to pan · Scroll to zoom</span></footer>
+  </section>
+  <aside class="detailsPanel" id="detailsPanel"><div class="detailHeading"><h2>Person details</h2><button class="closeMobile iconBtn" id="closeDetails" aria-label="Close details">×</button></div><div id="detailsContent"></div></aside>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept=".json,.ged,.gedcom,.txt" hidden>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+</body>
+</html>
